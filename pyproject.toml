@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langgraph-iranrouter"
+version = "1.0.0"
+description = "Stateful LangGraph multi-model routers, loop/budget guards, checkpoint redaction, and Persian Corrective RAG helpers for IranRouter (iranrouter.com)."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "IranRouter", email = "contact@iranrouter.com" }]
+keywords = [
+  "langgraph",
+  "iranrouter",
+  "ai-agents",
+  "multi-agent",
+  "rag",
+  "langchain",
+  "openai-compatible",
+  "persian",
+  "iran",
+]
+dependencies = []
+
+[project.optional-dependencies]
+langgraph = [
+  "langgraph>=1.3.0,<2",
+  "langgraph-checkpoint-sqlite>=3.2.0,<4",
+  "langchain-openai>=1.8.0,<2",
+  "langchain-core>=1.0.0,<2",
+  "pydantic>=2.0,<3",
+]
+dev = ["ruff>=0.17.0"]
+
+[project.urls]
+Homepage = "https://iranrouter.com/fa/docs/guides/tools"
+Documentation = "https://iranrouter.github.io/langgraph-iranrouter/"
+Repository = "https://github.com/IranRouter/langgraph-iranrouter"
+
+[tool.setuptools.packages.find]
+include = ["langgraph_iranrouter*"]

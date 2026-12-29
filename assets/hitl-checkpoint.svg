@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 270" width="1120" height="270" role="img" aria-label="Human-in-the-loop checkpoint timeline">
+  <rect width="1120" height="270" fill="#ffffff"/>
+  <rect x="1" y="1" width="1118" height="268" fill="none" stroke="#eaecf0" stroke-width="2"/>
+
+  <rect x="0" y="0" width="1120" height="48" fill="#f8f9fc"/>
+  <line x1="0" y1="48" x2="1120" y2="48" stroke="#eaecf0"/>
+  <rect x="24" y="18" width="12" height="12" fill="#27457f"/>
+  <text x="48" y="30" fill="#151a26" font-family="-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="800">Human-in-the-Loop (HITL) — Pause, Redact Checkpoint &amp; Resume Safely</text>
+  <text x="1096" y="30" text-anchor="end" fill="#606b7d" font-family="ui-monospace,Menlo,monospace" font-size="11.5">examples/03_human_in_the_loop.py</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(32 82)">
+    <rect width="232" height="132" fill="#f4f6fb" stroke="#d2d7e0" stroke-width="1.5"/>
+    <rect width="232" height="28" fill="#101829"/>
+    <text x="116" y="19" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700">1. DRAFT ACTION</text>
+    <text x="116" y="58" text-anchor="middle" fill="#151a26" font-family="-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="800">Prepare Proposal</text>
+    <text x="116" y="82" text-anchor="middle" fill="#465268" font-family="-apple-system,Segoe UI,sans-serif" font-size="11.5">LLM summarizes sensitive op</text>
+    <text x="116" y="106" text-anchor="middle" fill="#192e56" font-family="ui-monospace,Menlo,monospace" font-size="10.5">sanitize_checkpoint_state()</text>
+  </g>
+  <path d="M264 148 H298" stroke="#27457f" stroke-width="2.2"/>
+  <polygon points="298,148 289,143 289,153" fill="#27457f"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(302 82)">
+    <rect width="232" height="132" fill="#eef3fb" stroke="#27457f" stroke-width="1.5"/>
+    <rect width="232" height="28" fill="#27457f"/>
+    <text x="116" y="19" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700">2. CHECKPOINT &amp; PAUSE</text>
+    <text x="116" y="58" text-anchor="middle" fill="#192e56" font-family="-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="800">Freeze Thread State</text>
+    <text x="116" y="82" text-anchor="middle" fill="#465268" font-family="ui-monospace,Menlo,monospace" font-size="11">interrupt_before=[...]</text>
+    <text x="116" y="106" text-anchor="middle" fill="#465268" font-family="-apple-system,Segoe UI,sans-serif" font-size="11">InMemorySaver / SqliteSaver</text>
+  </g>
+  <path d="M534 148 H568" stroke="#c7682b" stroke-width="2.2"/>
+  <polygon points="568,148 559,143 559,153" fill="#c7682b"/>
+
+  <!-- Step 3 -->
+  <g transform="translate(572 82)">
+    <rect width="232" height="132" fill="#fff3e8" stroke="#c7682b" stroke-width="1.5"/>
+    <rect width="232" height="28" fill="#c7682b"/>
+    <text x="116" y="19" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700">3. HUMAN REVIEW</text>
+    <text x="116" y="58" text-anchor="middle" fill="#8f4319" font-family="-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="800">Approve or Reject</text>
+    <text x="116" y="82" text-anchor="middle" fill="#8f4319" font-family="ui-monospace,Menlo,monospace" font-size="11">graph.get_state(config)</text>
+    <text x="116" y="106" text-anchor="middle" fill="#8f4319" font-family="ui-monospace,Menlo,monospace" font-size="10.5">update_state(approved=True)</text>
+  </g>
+  <path d="M804 148 H838" stroke="#176b43" stroke-width="2.2"/>
+  <polygon points="838,148 829,143 829,153" fill="#176b43"/>
+
+  <!-- Step 4 -->
+  <g transform="translate(842 82)">
+    <rect width="246" height="132" fill="#edf7f1" stroke="#176b43" stroke-width="1.5"/>
+    <rect width="246" height="28" fill="#176b43"/>
+    <text x="123" y="19" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700">4. RESUME TO END</text>
+    <text x="123" y="58" text-anchor="middle" fill="#176b43" font-family="-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="800">Safe Execution</text>
+    <text x="123" y="82" text-anchor="middle" fill="#151a26" font-family="ui-monospace,Menlo,monospace" font-size="11">Command(resume="reviewed")</text>
+    <text x="123" y="106" text-anchor="middle" fill="#465268" font-family="-apple-system,Segoe UI,sans-serif" font-size="11">Zero duplicate LLM token spend</text>
+  </g>
+</svg>
