@@ -43,7 +43,6 @@ from langgraph_iranrouter import (
     list_accessible_models,
     load_config,
     normalize_base_url,
-    redact_secret,
     retrieve_top_k,
     sanitize_checkpoint_state,
     validate_api_key,
@@ -254,6 +253,9 @@ class CorrectiveRagTests(unittest.TestCase):
         self.assertFalse(grade_weak["is_relevant"])
         self.assertEqual(decide_crag_next_step(is_relevant=False, retry_count=0, max_retries=2), "rewrite")
         self.assertEqual(decide_crag_next_step(is_relevant=False, retry_count=2, max_retries=2), "generate")
+
+        with self.assertRaises(TypeError):
+            decide_crag_next_step(is_relevant="yes", retry_count=0, max_retries=2)  # type: ignore[arg-type]
 
         with self.assertRaises(ValueError):
             cosine_similarity([float("nan"), 1.0], [1.0, 1.0])

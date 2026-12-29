@@ -6,7 +6,11 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from langgraph_iranrouter.config import IranRouterConfigError, IranRouterError, redact_secret
+from langgraph_iranrouter.config import (
+    IranRouterConfigError,
+    IranRouterError,
+    redact_secret,
+)
 
 MAX_SANITIZE_DEPTH = 24
 

@@ -107,7 +107,7 @@ def decide_crag_next_step(
 ) -> str:
     """Return 'generate' when docs are relevant or retry cap is reached; otherwise 'rewrite'."""
     if not isinstance(is_relevant, bool):
-        raise ValueError("is_relevant must be a boolean.")
+        raise TypeError("is_relevant must be a boolean.")
     if isinstance(retry_count, bool) or not isinstance(retry_count, int) or retry_count < 0:
         raise ValueError("retry_count must be a non-negative integer.")
     if isinstance(max_retries, bool) or not isinstance(max_retries, int) or max_retries < 0:
