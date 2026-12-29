@@ -1,0 +1,22 @@
+title = "IranRouter LangGraph Integration Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "iranrouter-api-key"
+description = "Detected a potential IranRouter API key"
+regex = '''\bir-[A-Za-z0-9_-]{20,}\b'''
+keywords = ["ir-"]
+
+[allowlist]
+description = "Allow placeholder example and offline unit-test keys"
+regexes = [
+  '''ir-\.\.\.''',
+  '''ir-unit-key''',
+  '''ir-test-[A-Za-z0-9_-]+''',
+  '''ir-super\+secret/token=987''',
+  '''ir-hidden-config-key-123456''',
+  '''ir-secret-on-boundary-999''',
+  '''ir-accidental_inline_token_987654''',
+]

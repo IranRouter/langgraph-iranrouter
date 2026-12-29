@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" width="1120" height="340" role="img" aria-label="langgraph-iranrouter stateful architecture">
+  <rect width="1120" height="340" fill="#ffffff"/>
+  <rect x="1" y="1" width="1118" height="338" fill="none" stroke="#eaecf0" stroke-width="2"/>
+
+  <rect x="0" y="0" width="1120" height="48" fill="#f8f9fc"/>
+  <line x1="0" y1="48" x2="1120" y2="48" stroke="#eaecf0" stroke-width="1"/>
+  <rect x="24" y="18" width="12" height="12" fill="#c7682b"/>
+  <text x="48" y="30" fill="#151a26" font-family="-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="800">Stateful Graph Architecture — Guards, Checkpointer &amp; Multi-Model Routing</text>
+  <text x="1096" y="30" text-anchor="end" fill="#606b7d" font-family="ui-monospace,Menlo,monospace" font-size="12">StateGraph · Zero Secret Leaks</text>
+
+  <!-- Layer 1: StateGraph -->
+  <g transform="translate(32 84)">
+    <rect width="214" height="214" fill="#f4f6fb" stroke="#d2d7e0" stroke-width="1.5"/>
+    <rect width="214" height="32" fill="#101829"/>
+    <text x="107" y="21" text-anchor="middle" fill="#ffffff" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" font-weight="700">1. LANGGRAPH STATE</text>
+
+    <rect x="16" y="48" width="182" height="40" fill="#ffffff" stroke="#d2d7e0"/>
+    <text x="107" y="66" text-anchor="middle" fill="#151a26" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700">TypedDict Shared State</text>
+    <text x="107" y="81" text-anchor="middle" fill="#606b7d" font-family="ui-monospace,Menlo,monospace" font-size="10">messages · step_count</text>
+
+    <rect x="16" y="98" width="182" height="40" fill="#ffffff" stroke="#d2d7e0"/>
+    <text x="107" y="116" text-anchor="middle" fill="#151a26" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700">Conditional Edges</text>
+    <text x="107" y="131" text-anchor="middle" fill="#606b7d" font-family="ui-monospace,Menlo,monospace" font-size="10">cycles · tool loops · HITL</text>
+
+    <rect x="16" y="148" width="182" height="48" fill="#ffffff" stroke="#d2d7e0"/>
+    <text x="107" y="168" text-anchor="middle" fill="#192e56" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700">Checkpointer</text>
+    <text x="107" y="184" text-anchor="middle" fill="#606b7d" font-family="-apple-system,Segoe UI,sans-serif" font-size="10.5">InMemorySaver / SqliteSaver</text>
+  </g>
+
+  <path d="M246 191 H288" stroke="#27457f" stroke-width="2.5"/>
+  <polygon points="288,191 278,185 278,197" fill="#27457f"/>
+
+  <!-- Layer 2: langgraph-iranrouter -->
+  <g transform="translate(292 84)">
+    <rect width="262" height="214" fill="#eef3fb" stroke="#27457f" stroke-width="1.5"/>
+    <rect width="262" height="32" fill="#27457f"/>
+    <text x="131" y="21" text-anchor="middle" fill="#ffffff" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" font-weight="700">2. langgraph-iranrouter</text>
+
+    <rect x="16" y="46" width="230" height="44" fill="#ffffff" stroke="#dce6f7"/>
+    <text x="131" y="64" text-anchor="middle" fill="#192e56" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700">ModelProfile &amp; AllowedRoutes</text>
+    <text x="131" y="80" text-anchor="middle" fill="#465268" font-family="-apple-system,Segoe UI,sans-serif" font-size="10.5">fast / reasoning / fallback whitelist</text>
+
+    <rect x="16" y="98" width="230" height="44" fill="#ffffff" stroke="#dce6f7"/>
+    <text x="131" y="116" text-anchor="middle" fill="#192e56" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700">StepBudget (LoopGuard)</text>
+    <text x="131" y="132" text-anchor="middle" fill="#465268" font-family="-apple-system,Segoe UI,sans-serif" font-size="10.5">max_steps · max_retries · max_tokens</text>
+
+    <rect x="16" y="150" width="230" height="48" fill="#fff3e8" stroke="#f0a35e"/>
+    <text x="131" y="169" text-anchor="middle" fill="#8f4319" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700">sanitize_checkpoint_state()</text>
+    <text x="131" y="185" text-anchor="middle" fill="#8f4319" font-family="-apple-system,Segoe UI,sans-serif" font-size="10.5">Redacts ir- keys before SQLite save</text>
+  </g>
+
+  <path d="M554 191 H602" stroke="#c7682b" stroke-width="2.5"/>
+  <polygon points="602,191 592,185 592,197" fill="#c7682b"/>
+  <text x="578" y="178" text-anchor="middle" fill="#8f4319" font-family="ui-monospace,Menlo,monospace" font-size="10" font-weight="700">HTTPS ir-</text>
+
+  <!-- Layer 3: IranRouter Gateway -->
+  <g transform="translate(606 84)">
+    <rect width="222" height="214" fill="#1c212b" stroke="#101829" stroke-width="1.5"/>
+    <rect width="222" height="32" fill="#c7682b"/>
+    <text x="111" y="21" text-anchor="middle" fill="#ffffff" font-family="-apple-system,Segoe UI,sans-serif" font-size="12" font-weight="700">3. IRANROUTER GATEWAY</text>
+
+    <text x="111" y="64" text-anchor="middle" fill="#f0a35e" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">iranrouter.com/v1</text>
+    <line x1="22" y1="80" x2="200" y2="80" stroke="#2c3341"/>
+
+    <text x="22" y="106" fill="#d7dbe6" font-family="ui-monospace,Menlo,monospace" font-size="11">POST /chat/completions</text>
+    <text x="22" y="128" fill="#d7dbe6" font-family="ui-monospace,Menlo,monospace" font-size="11">POST /embeddings</text>
+    <text x="22" y="150" fill="#d7dbe6" font-family="ui-monospace,Menlo,monospace" font-size="11">GET  /models ($0 check)</text>
+    <line x1="22" y1="168" x2="200" y2="168" stroke="#2c3341"/>
+    <text x="111" y="192" text-anchor="middle" fill="#8fb0ee" font-family="-apple-system,Segoe UI,sans-serif" font-size="11">Unified Rial Wallet · 570+ Models</text>
+  </g>
+
+  <!-- Fan-out to role tiers -->
+  <path d="M828 191 H860 M860 116 V266 M860 116 H886 M860 191 H886 M860 266 H886" fill="none" stroke="#465268" stroke-width="2"/>
+  <polygon points="886,116 878,111 878,121" fill="#465268"/>
+  <polygon points="886,191 878,186 878,196" fill="#465268"/>
+  <polygon points="886,266 878,261 878,271" fill="#465268"/>
+
+  <!-- Layer 4: Role Tiers -->
+  <g transform="translate(888 92)">
+    <rect width="200" height="52" fill="#f8f9fc" stroke="#d2d7e0"/>
+    <rect width="5" height="52" fill="#27457f"/>
+    <text x="18" y="22" fill="#192e56" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700">role="fast"</text>
+    <text x="18" y="40" fill="#465268" font-family="-apple-system,Segoe UI,sans-serif" font-size="11">Triage, grading &amp; rewrites</text>
+  </g>
+  <g transform="translate(888 165)">
+    <rect width="200" height="52" fill="#f8f9fc" stroke="#d2d7e0"/>
+    <rect width="5" height="52" fill="#c7682b"/>
+    <text x="18" y="22" fill="#8f4319" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700">role="reasoning"</text>
+    <text x="18" y="40" fill="#465268" font-family="-apple-system,Segoe UI,sans-serif" font-size="11">Complex coding &amp; synthesis</text>
+  </g>
+  <g transform="translate(888 238)">
+    <rect width="200" height="52" fill="#f8f9fc" stroke="#d2d7e0"/>
+    <rect width="5" height="52" fill="#176b43"/>
+    <text x="18" y="22" fill="#176b43" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700">role="fallback"</text>
+    <text x="18" y="40" fill="#465268" font-family="-apple-system,Segoe UI,sans-serif" font-size="11">Automatic retry on transient err</text>
+  </g>
+</svg>

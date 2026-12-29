@@ -295,8 +295,22 @@ class RepoVisualsAndSiteTests(unittest.TestCase):
 
     def test_svgs_and_font_assets_exist(self):
         self.assertTrue((REPO_ROOT / "README.md").is_file())
+        self.assertTrue((REPO_ROOT / "CONTRIBUTING.md").is_file())
+        self.assertTrue((REPO_ROOT / "SECURITY.md").is_file())
+        self.assertTrue((REPO_ROOT / ".env.example").is_file())
+        self.assertTrue((REPO_ROOT / ".gitleaks.toml").is_file())
+        self.assertTrue((REPO_ROOT / "site" / ".nojekyll").is_file())
         self.assertTrue((REPO_ROOT / "site" / "fonts" / "Vazirmatn-Variable.woff2").is_file())
         self.assertTrue((REPO_ROOT / "site" / "favicon.svg").is_file())
+        index_html = REPO_ROOT / "site" / "index.html"
+        self.assertTrue(index_html.is_file())
+        html = index_html.read_text(encoding="utf-8")
+        self.assertIn("Content-Security-Policy", html)
+        self.assertIn("./fonts/Vazirmatn-Variable.woff2", html)
+        for asset_ref in re.findall(r'src="\.\/assets\/([^"]+)"', html):
+            self.assertTrue((REPO_ROOT / "site" / "assets" / asset_ref).is_file(), f"Missing site asset: {asset_ref}")
+        for wf in ("ci.yml", "pages.yml", "live-smoke.yml"):
+            self.assertTrue((REPO_ROOT / ".github" / "workflows" / wf).is_file(), f"Missing workflow: {wf}")
 
     def test_no_zwnj_brand_or_real_secrets_anywhere(self):
         for path in REPO_ROOT.rglob("*"):

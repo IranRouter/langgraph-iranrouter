@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="langgraph-iranrouter banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101829"/>
+      <stop offset="0.55" stop-color="#1b3360"/>
+      <stop offset="1" stop-color="#27457f"/>
+    </linearGradient>
+    <radialGradient id="copperGlow" cx="0.84" cy="0.5" r="0.48">
+      <stop offset="0" stop-color="#c7682b" stop-opacity="0.44"/>
+      <stop offset="0.55" stop-color="#c7682b" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#c7682b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="360" fill="url(#bg)"/>
+  <rect width="1280" height="360" fill="url(#copperGlow)"/>
+
+  <circle cx="1090" cy="-110" r="360" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.5"/>
+  <circle cx="1090" cy="-110" r="470" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1.5"/>
+
+  <!-- Left Title Block -->
+  <g transform="translate(72 86)">
+    <rect x="0" y="0" width="56" height="4" fill="#c7682b"/>
+    <text x="0" y="54" fill="#ffffff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="43" font-weight="800" letter-spacing="-0.8">langgraph-iranrouter</text>
+    <text x="0" y="96" fill="#d6e2fa" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="21.5" font-weight="600">Stateful Multi-Model Agents, Loop Guards &amp; CRAG</text>
+    <text x="0" y="128" fill="#8fb0ee" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15">One ir- key · 570+ models · Bounded cycles · Checkpoint redaction</text>
+
+    <g transform="translate(0 156)">
+      <rect x="0" y="0" width="126" height="32" fill="#141d30" stroke="#4c78c2" stroke-width="1"/>
+      <text x="63" y="21" text-anchor="middle" fill="#e4ecfa" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">Python 3.11+</text>
+
+      <rect x="138" y="0" width="148" height="32" fill="#141d30" stroke="#4c78c2" stroke-width="1"/>
+      <text x="212" y="21" text-anchor="middle" fill="#e4ecfa" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">langgraph 1.3+</text>
+
+      <rect x="298" y="0" width="152" height="32" fill="#c7682b"/>
+      <text x="374" y="21" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700">iranrouter.com/v1</text>
+    </g>
+  </g>
+
+  <!-- Right Cyclic StateGraph Visual -->
+  <g transform="translate(698 56)">
+    <!-- Cyclic feedback loop arrow (Tools/Rewrite -> Router) -->
+    <path d="M294 214 V238 H86 V154" fill="none" stroke="#f0a35e" stroke-opacity="0.85" stroke-width="2" stroke-dasharray="5,4"/>
+    <polygon points="86,150 81,160 91,160" fill="#f0a35e"/>
+    <text x="190" y="232" text-anchor="middle" fill="#f0a35e" font-family="ui-monospace,Menlo,monospace" font-size="10.5">StepBudget (max_steps)</text>
+
+    <!-- Forward edges -->
+    <path d="M142 122 H194 M194 46 V190 M194 46 H226 M194 122 H226 M194 190 H226" fill="none" stroke="#8fb0ee" stroke-opacity="0.7" stroke-width="2.2"/>
+    <path d="M362 46 H394 V122 H422 M362 122 H422 M362 190 H394 V122" fill="none" stroke="#8fb0ee" stroke-opacity="0.7" stroke-width="2.2"/>
+
+    <!-- Router Node -->
+    <rect x="30" y="92" width="112" height="60" fill="#141d30" stroke="#8fb0ee" stroke-width="1.5"/>
+    <text x="86" y="118" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Menlo,monospace" font-size="13" font-weight="700">Router</text>
+    <text x="86" y="138" text-anchor="middle" fill="#8fb0ee" font-family="-apple-system,Segoe UI,sans-serif" font-size="11">fast tier</text>
+
+    <!-- Branch Nodes -->
+    <rect x="226" y="22" width="136" height="48" fill="#1c212b" stroke="#8fb0ee" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="294" y="44" text-anchor="middle" fill="#e4ecfa" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">Reasoning LLM</text>
+    <text x="294" y="60" text-anchor="middle" fill="#8fb0ee" font-family="-apple-system,Segoe UI,sans-serif" font-size="10.5">Claude / GPT / o-series</text>
+
+    <rect x="226" y="98" width="136" height="48" fill="#1c212b" stroke="#8fb0ee" stroke-opacity="0.55" stroke-width="1.2"/>
+    <text x="294" y="120" text-anchor="middle" fill="#e4ecfa" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">Human Gate</text>
+    <text x="294" y="136" text-anchor="middle" fill="#a9b2c6" font-family="-apple-system,Segoe UI,sans-serif" font-size="10.5">interrupt_before</text>
+
+    <rect x="226" y="166" width="136" height="48" fill="#1c212b" stroke="#f0a35e" stroke-opacity="0.85" stroke-width="1.2"/>
+    <text x="294" y="188" text-anchor="middle" fill="#fff3e8" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">CRAG / @tool</text>
+    <text x="294" y="204" text-anchor="middle" fill="#f0a35e" font-family="-apple-system,Segoe UI,sans-serif" font-size="10.5">bounded retry loop</text>
+
+    <!-- IranRouter Gateway Node -->
+    <rect x="422" y="84" width="114" height="76" fill="#c7682b"/>
+    <text x="479" y="116" text-anchor="middle" fill="#ffffff" font-family="-apple-system,Segoe UI,sans-serif" font-size="14" font-weight="800">IranRouter</text>
+    <text x="479" y="136" text-anchor="middle" fill="#fff3e8" font-family="ui-monospace,Menlo,monospace" font-size="11">/v1 · State</text>
+  </g>
+</svg>

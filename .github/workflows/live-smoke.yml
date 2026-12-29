@@ -1,0 +1,40 @@
+name: Live Smoke Check (Manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  models-read-only:
+    name: Read-only GET /v1/models check
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Check IranRouter /v1/models (zero token cost)
+        env:
+          IRANROUTER_API_KEY: ${{ secrets.IRANROUTER_API_KEY }}
+          IRANROUTER_BASE_URL: ${{ vars.IRANROUTER_BASE_URL }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import sys
+          from langgraph_iranrouter import IranRouterConfigError, IranRouterError, list_accessible_models
+
+          if not os.environ.get("IRANROUTER_API_KEY"):
+              print("IRANROUTER_API_KEY secret is not configured; skipping live smoke check.")
+              sys.exit(0)
+          try:
+              models = list_accessible_models()
+          except (IranRouterConfigError, IranRouterError) as exc:
+              print(f"Smoke check failed: {exc}", file=sys.stderr)
+              sys.exit(1)
+          print(f"OK: {len(models)} models accessible via IranRouter /v1/models.")
+          PY

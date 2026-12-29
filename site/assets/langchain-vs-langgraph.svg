@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 330" width="1120" height="330" role="img" aria-label="LangChain vs LangGraph decision matrix and IranRouter plan guide">
+  <rect width="1120" height="330" fill="#ffffff"/>
+  <rect x="1" y="1" width="1118" height="328" fill="none" stroke="#eaecf0" stroke-width="2"/>
+
+  <rect x="0" y="0" width="1120" height="48" fill="#f8f9fc"/>
+  <line x1="0" y1="48" x2="1120" y2="48" stroke="#eaecf0"/>
+  <rect x="24" y="18" width="12" height="12" fill="#c7682b"/>
+  <text x="48" y="30" fill="#151a26" font-family="-apple-system,Segoe UI,sans-serif" font-size="15" font-weight="800">LangChain LCEL vs. LangGraph — When to Use Each on IranRouter</text>
+
+  <!-- Left panel: Comparison -->
+  <g transform="translate(36 74)">
+    <text x="0" y="14" fill="#151a26" font-family="-apple-system,Segoe UI,sans-serif" font-size="13.5" font-weight="800">Architecture Comparison</text>
+
+    <rect x="0" y="34" width="302" height="196" fill="#f4f6fb" stroke="#d2d7e0"/>
+    <rect x="0" y="34" width="302" height="32" fill="#27457f"/>
+    <text x="151" y="55" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">langchain-iranrouter (LCEL)</text>
+    <text x="18" y="92" fill="#151a26" font-family="-apple-system,Segoe UI,sans-serif" font-size="12">• Linear DAG pipelines (Prompt -&gt; LLM)</text>
+    <text x="18" y="120" fill="#151a26" font-family="-apple-system,Segoe UI,sans-serif" font-size="12">• Single-pass RAG &amp; simple @tool calls</text>
+    <text x="18" y="148" fill="#151a26" font-family="-apple-system,Segoe UI,sans-serif" font-size="12">• Structured Pydantic extraction</text>
+    <text x="18" y="176" fill="#151a26" font-family="-apple-system,Segoe UI,sans-serif" font-size="12">• Stateless streaming endpoints</text>
+    <text x="18" y="210" fill="#192e56" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700">Best for: Fast single-turn tasks</text>
+
+    <rect x="322" y="34" width="318" height="196" fill="#fff3e8" stroke="#f0a35e"/>
+    <rect x="322" y="34" width="318" height="32" fill="#c7682b"/>
+    <text x="481" y="55" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700">langgraph-iranrouter (Graphs)</text>
+    <text x="340" y="92" fill="#151a26" font-family="-apple-system,Segoe UI,sans-serif" font-size="12">• Cyclic loops with StepBudget caps</text>
+    <text x="340" y="120" fill="#151a26" font-family="-apple-system,Segoe UI,sans-serif" font-size="12">• Multi-model routing (fast + reasoning)</text>
+    <text x="340" y="148" fill="#151a26" font-family="-apple-system,Segoe UI,sans-serif" font-size="12">• Self-correcting Persian CRAG rewrites</text>
+    <text x="340" y="176" fill="#151a26" font-family="-apple-system,Segoe UI,sans-serif" font-size="12">• Human-in-the-loop SQLite checkpoints</text>
+    <text x="340" y="210" fill="#8f4319" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700">Best for: Autonomous multi-step agents</text>
+  </g>
+
+  <line x1="704" y1="74" x2="704" y2="304" stroke="#eaecf0" stroke-width="1.5"/>
+
+  <!-- Right panel: ModelProfile.for_plan -->
+  <g transform="translate(732 74)">
+    <text x="0" y="14" fill="#151a26" font-family="-apple-system,Segoe UI,sans-serif" font-size="13.5" font-weight="800">Plan-Aware ModelProfile Routing</text>
+
+    <rect x="0" y="34" width="352" height="90" fill="#f4f6fb" stroke="#d2d7e0"/>
+    <rect x="0" y="34" width="6" height="90" fill="#27457f"/>
+    <text x="20" y="58" fill="#192e56" font-family="ui-monospace,Menlo,monospace" font-size="12.5" font-weight="700">ModelProfile.for_plan("free")</text>
+    <text x="20" y="80" fill="#151a26" font-family="ui-monospace,Menlo,monospace" font-size="11">deepseek/deepseek-v4-flash:free</text>
+    <text x="20" y="104" fill="#606b7d" font-family="-apple-system,Segoe UI,sans-serif" font-size="11">Prevents 403 model_not_in_free_tier</text>
+
+    <rect x="0" y="140" width="352" height="90" fill="#fff3e8" stroke="#f0a35e"/>
+    <rect x="0" y="140" width="6" height="90" fill="#c7682b"/>
+    <text x="20" y="164" fill="#8f4319" font-family="ui-monospace,Menlo,monospace" font-size="12.5" font-weight="700">ModelProfile.for_plan("paid")</text>
+    <text x="20" y="186" fill="#151a26" font-family="ui-monospace,Menlo,monospace" font-size="11">fast: deepseek-v4-flash | reasoning: claude</text>
+    <text x="20" y="210" fill="#8f4319" font-family="-apple-system,Segoe UI,sans-serif" font-size="11">Blocks ':free' suffix (403 model_plan_only)</text>
+  </g>
+</svg>
